@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Sanity Check - Detect AI Hallucinations in Code</title>
+    <meta name="description"
+        content="Instantly verify AI-generated Python code against official documentation. Detect hallucinated functions and methods before they waste your time.">
+    <meta name="keywords" content="AI, code verification, hallucination detection, Python, developer tools">
+    <meta name="author" content="AI Sanity Check">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="AI Sanity Check - Detect AI Hallucinations in Code">
+    <meta property="og:description" content="Stop wasting hours on AI-invented functions. Verify code instantly.">
+    <meta property="og:type" content="website">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Animated Background -->
+        <div class="bg-gradient"></div>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon" aria-hidden="true">🔍</span>
+                <h1>AI Sanity Check</h1>
+            </div>
+            <p class="tagline">Detect AI hallucinations in your Python code</p>
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-icon">📚</span>
+                    <span id="index-count" class="stat-text">Loading...</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">🐍</span>
+                    <span class="stat-text">Python</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">☁️</span>
+                    <span class="stat-text">AWS SDK</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section" aria-labelledby="input-heading">
+                <div class="section-header">
+                    <h2 id="input-heading">
+                        <span class="section-icon">📝</span>
+                        Paste Your Code
+                    </h2>
+                    <div class="keyboard-hint" title="Keyboard shortcut">
+                        <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to verify
+                    </div>
+                </div>
+
+                <div class="code-input-container">
+                    <div class="code-editor">
+                        <div class="line-numbers" id="line-numbers" aria-hidden="true"></div>
+                        <textarea id="code-input" class="code-input" placeholder="# Paste AI-generated Python code here...
+
+import boto3
+s3 = boto3.client('s3')
+
+# Is this real or a hallucination?
+s3.createTemporaryLink(file='receipt.pdf')" spellcheck="false" aria-label="Python code input" rows="12"></textarea>
+                    </div>
+
+                    <div class="input-actions">
+                        <button id="clear-btn" class="btn btn-secondary" aria-label="Clear code input">
+                            <span class="btn-icon" aria-hidden="true">✕</span>
+                            Clear
+                        </button>
+                        <button id="example-btn" class="btn btn-secondary" aria-label="Load example code">
+                            <span class="btn-icon" aria-hidden="true">📋</span>
+                            Load Example
+                        </button>
+                        <button id="verify-btn" class="btn btn-primary" aria-label="Verify code for hallucinations">
+                            <span class="btn-icon" aria-hidden="true">🔍</span>
+                            <span id="verify-text">Verify Code</span>
+                            <div class="btn-spinner hidden" id="btn-spinner"></div>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="results-section hidden" aria-labelledby="results-heading"
+                aria-live="polite">
+                <div class="section-header">
+                    <h2 id="results-heading">
+                        <span class="section-icon">📊</span>
+                        Verification Results
+                    </h2>
+                    <div id="summary-badge" class="summary-badge" role="status"></div>
+                </div>
+
+                <!-- Summary Card -->
+                <div id="summary-card" class="summary-card">
+                    <div class="summary-stats">
+                        <div class="stat stat-verified" aria-label="Verified functions">
+                            <span class="stat-icon-large">✓</span>
+                            <div class="stat-content">
+                                <span class="stat-value" id="stat-verified">0</span>
+                                <span class="stat-label">Verified</span>
+                            </div>
+                        </div>
+                        <div class="stat stat-caution" aria-label="Functions needing review">
+                            <span class="stat-icon-large">⚡</span>
+                            <div class="stat-content">
+                                <span class="stat-value" id="stat-caution">0</span>
+                                <span class="stat-label">Caution</span>
+                            </div>
+                        </div>
+                        <div class="stat stat-hallucination" aria-label="Detected hallucinations">
+                            <span class="stat-icon-large">✗</span>
+                            <div class="stat-content">
+                                <span class="stat-value" id="stat-hallucination">0</span>
+                                <span class="stat-label">Hallucination</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p id="summary-message" class="summary-message" role="alert"></p>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="filter-tabs" role="tablist" aria-label="Filter results">
+                    <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">
+                        All <span class="filter-count" id="count-all">0</span>
+                    </button>
+                    <button class="filter-tab" data-filter="hallucination" role="tab" aria-selected="false">
+                        🔴 Issues <span class="filter-count" id="count-issues">0</span>
+                    </button>
+                    <button class="filter-tab" data-filter="verified" role="tab" aria-selected="false">
+                        🟢 Verified <span class="filter-count" id="count-verified">0</span>
+                    </button>
+                </div>
+
+                <!-- Results List -->
+                <div id="results-list" class="results-list" role="list"></div>
+            </section>
+
+            <!-- Loading State -->
+            <div id="loading" class="loading hidden" aria-busy="true" aria-label="Analyzing code">
+                <div class="loading-content">
+                    <div class="spinner-container">
+                        <div class="spinner"></div>
+                        <div class="spinner-glow"></div>
+                    </div>
+                    <p class="loading-text">
+                        <span class="loading-title">Analyzing your code</span>
+                        <span class="loading-subtitle">Checking against official documentation...</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Error State -->
+            <div id="error" class="error hidden" role="alert">
+                <div class="error-content">
+                    <span class="error-icon" aria-hidden="true">⚠️</span>
+                    <h3 class="error-title">Verification Failed</h3>
+                    <p id="error-message" class="error-message"></p>
+                    <button id="retry-btn" class="btn btn-secondary">
+                        <span class="btn-icon" aria-hidden="true">🔄</span>
+                        Try Again
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>
+                    <strong>AI Sanity Check</strong> verifies function calls against official Python documentation.
+                </p>
+                <p class="footer-note">
+                    🔒 Your code is analyzed locally • No data stored • Open source
+                </p>
+                <div class="footer-links">
+                    <a href="https://github.com" target="_blank" rel="noopener" class="footer-link">
+                        GitHub
+                    </a>
+                    <span class="footer-separator">•</span>
+                    <a href="/docs" class="footer-link">API Docs</a>
+                    <span class="footer-separator">•</span>
+                    <span class="footer-version">v1.0.0</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
