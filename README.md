@@ -18,22 +18,22 @@ AI coding assistants like GitHub Copilot and ChatGPT often **hallucinate**—inv
 
 AI Sanity Check instantly verifies every function call in your code against our indexed database of **11,500+ official Python functions** from:
 
-- 🐍 Python standard library
-- ☁️ AWS SDK (boto3) - 25+ services
-- 📊 Data science (pandas, numpy, scipy)
-- 🔥 Machine learning (sklearn, tensorflow, pytorch)
-- 🌐 Web frameworks (flask, django, fastapi)
-- 🗄️ Databases (sqlalchemy, pymongo, redis)
+- Python standard library
+- AWS SDK (boto3) - 25+ services
+- Data science (pandas, numpy, scipy)
+- Machine learning (sklearn, tensorflow, pytorch)
+- Web frameworks (flask, django, fastapi)
+- Databases (sqlalchemy, pymongo, redis)
 - And 50+ more popular packages
 
 ## Features
 
-- ✅ **Instant Verification** - Results in under 1 second
-- 🚦 **Color-Coded Results** - Green (verified), Yellow (caution), Red (hallucination)
-- 🔒 **Privacy-First** - All analysis happens locally, no code is stored
-- 📱 **Modern UI** - Dark theme with smooth animations
-- ⌨️ **Keyboard Shortcuts** - Ctrl+Enter to verify instantly
-- 🔌 **API Access** - Integrate into your CI/CD pipeline
+- **Instant Verification** - Results in under 1 second
+- **Color-Coded Results** - Green (verified), Yellow (caution), Red (hallucination)
+- **Privacy-First** - All analysis happens locally, no code is stored
+- **Modern UI** - Dark theme with smooth animations
+- ⌨**Keyboard Shortcuts** - Ctrl+Enter to verify instantly
+- **API Access** - Integrate into your CI/CD pipeline
 
 ---
 
